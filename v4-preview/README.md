@@ -40,3 +40,10 @@ Do not merge or change the live site until review. Preview contains noindex but 
 - Static validation: 86 internal references checked, 0 detected errors.
 - Added test_browser.py and a branch-scoped, non-deploying GitHub Actions workflow. It tests 30 page/viewport combinations, mobile menus, five filter states, legacy links, navigation and no-JavaScript mode. Public link checks report status only. No external screenshots will be archived before manual review.
 - The first workflow commit returned no run records at the time of checking; actual Chromium pass/fail remains unverified. No production deployment has been performed.
+
+## v4.2 browser verification — PASS
+- GitHub Actions #12: https://github.com/gtmc-history/gtmc-profile/actions/runs/48043962296 (commit 5ca0035e89a386b9263108981b488359b1c5af21).
+- 30 page/viewport combinations: zero horizontal overflow and page JavaScript errors. Five category filters, 12 legacy fragments, mobile menu, focus restoration, route navigation, and no-JS smoke tests passed. Four public landing pages returned HTTP 200; this does not prove full application functionality.
+- Twelve screenshots and JSON report archived in artifact 16160158192 (expires 2026-12-15).
+- Visual inspection of desktop captures prompted v4.3: relax Korean headline tracking and shorten hero spacing. New CSS commit 258ce962c07e5dfc86c42a07bbd81811d93f696f requires a fresh browser run. Prior screenshots represent v4.2, not the updated CSS.
+- Production remains untouched; do not publish before approval. Keep original card/ and print assets and vCard, CNAME and favicon; migrate only the reviewed page files with production metadata in a separate release branch.
