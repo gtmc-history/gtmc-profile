@@ -7,3 +7,12 @@ html{scroll-behavior:smooth}body{margin:0;background:#101113} .gp-root{font-fami
 
 /* v4.1 accessibility and typography */
 .gp-root .gp-project h3,.gp-root h1,.gp-root h2{overflow-wrap:break-word}.gp-hero h1{word-break:keep-all}.gp-detail .tile .links a{overflow-wrap:anywhere}.gp-root .gp-art-link{isolation:isolate}.gp-root .gp-filters button:hover:not(.gp-active){border-color:var(--accent);color:var(--fg)}.gp-detail .status{margin-top:20px;line-height:1.7}.gp-detail .gp-cardpage .listlinks a{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}.gp-detail .gp-cardpage .nameblock h2{line-height:1.4}.gp-root .gp-project-link:focus-visible{outline-offset:4px}.gp-root .gp-nav a:focus-visible{outline-offset:4px}@media(max-width:360px){.gp-hero h1{font-size:34px}.gp-root .gp-kicker{font-size:10px;letter-spacing:.07em}.gp-detail .evidence>div{padding:12px}.gp-detail .evidence strong{font-size:34px}.gp-detail .gp-cardpage .contactgrid{grid-template-columns:1fr}.gp-detail .gp-cardpage .contactgrid .wide{grid-column:auto}}
+
+/* v4.3 visual review — Korean spacing, first-screen rhythm */
+.gp-hero h1{letter-spacing:-.045em;font-size:clamp(45px,6.6vw,96px);line-height:1.16;margin:36px 0 32px}
+.gp-hero{padding:56px 0 30px}
+.gp-identity{margin-top:26px;padding-top:22px}
+.gp-pagehero h1,.gp-detail .gp-cardpage .nameblock h1{letter-spacing:-.045em}
+.gp-section h2,.gp-detail h2,.gp-detail .tile h3{letter-spacing:-.035em}
+@media(max-width:760px){.gp-hero{padding:39px 0 25px}.gp-hero h1{font-size:clamp(34px,8.8vw,64px);letter-spacing:-.04em;margin:28px 0 23px}.gp-identity{margin-top:22px;padding-top:16px}}
+@media(max-width:360px){.gp-hero h1{font-size:32px}}
