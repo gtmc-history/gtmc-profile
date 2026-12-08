@@ -21,3 +21,14 @@ This is an isolated preview in `v3-preview/`, not the production site. Do not me
 - Confirm publication scope and exact dates for second-semester research, recent December training, and external activities.
 - Review typography and accessibility (keyboard traversal, contrast, assistive technologies), preserve existing card / print / vCard links and legacy anchors.
 - Plan root deployment, canonical/OG metadata and redirects; preview uses noindex. Do not replace main until approved.
+
+
+## v3.3 — 2026-12-08
+- Added distinct purpose-built vector covers for the history and workflow projects, simplified introductory text, adjusted responsive spacing and focus affordances.
+- Restored a previously published teaching credential and clarified the valid-question period as April–June 2026.
+- Legacy anchors `#selected`, `#teach`, `#blog`, `#experience`, `#contact` retained on the home page; `#classroom` and `#build` mapped to corresponding detail pages in JavaScript. Actual navigation remains untested.
+- Exact Git blob hashes matched for all six locally reconstructed HTML files and shared CSS.
+- Chromium rendering: 30 page/viewport combinations (six pages × 320, 390, 768, 1024, 1440 px), zero horizontal-overflow and page JavaScript errors observed. Mobile menu open/Escape close: 10/10 checks. Static HTML anchor/relative-link references: 93/93 targets found (stylesheet excluded).
+- Rendering used set_content with the exact stylesheet inlined. Local HTTP/file URL navigation was blocked by browser policy; end-to-end navigation and external URL availability are NOT verified. No claim of complete accessibility compliance.
+- Desktop and mobile contact sheets inspected. Actual project screenshots still absent; concept graphics are not screenshots.
+- Production root remains unchanged. Before deployment: confirm all public links and materials, canonical and social metadata, preserve CNAME, existing /card/ route, print files, vCard, and remove preview noindex only for approved production pages. Keep rollback revision.
