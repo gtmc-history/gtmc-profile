@@ -32,3 +32,11 @@ Design sources:
 5. Preserve existing /card/, print assets, vCard, CNAME and other published paths; configure metadata and canonical URLs, remove noindex only after deployment approval, and verify rollback.
 
 Do not merge or change the live site until review. Preview contains noindex but is in a public source repository, so it must not contain confidential data.
+
+## v4.1 update — 2026-12-08
+- Added three publicly sourced history-learning project entries; source links only, not a guarantee of live availability or public classroom-use suitability.
+- Added second-semester Q–RISE scope; the 1,785 figure remains explicitly the first-semester total submission count, not a Q–RISE outcome.
+- Refined narrow screens, keyboard focus, no-JavaScript navigation and contact-card branding.
+- Static validation: 86 internal references checked, 0 detected errors.
+- Added test_browser.py and a branch-scoped, non-deploying GitHub Actions workflow. It tests 30 page/viewport combinations, mobile menus, five filter states, legacy links, navigation and no-JavaScript mode. Public link checks report status only. No external screenshots will be archived before manual review.
+- The first workflow commit returned no run records at the time of checking; actual Chromium pass/fail remains unverified. No production deployment has been performed.
