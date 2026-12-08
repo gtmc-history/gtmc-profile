@@ -77,8 +77,7 @@ with sync_playwright() as p:
             response=page.goto(url,wait_until="domcontentloaded",timeout=18000)
             status=response.status if response else None
             report["external"].append({"key":key,"status":status,"url":page.url})
-            if status and 200<=status<300:
-                page.screenshot(path=str(OUT/f"public-{key}.png"))
+            # External screenshots require manual review before publication.
         except Exception as exc:
             report["external"].append({"key":key,"error":str(exc)})
         finally: page.close()
