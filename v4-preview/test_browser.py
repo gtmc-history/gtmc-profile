@@ -49,7 +49,7 @@ with sync_playwright() as p:
         check(n==count,f"filter {label} expected {count}, got {n}")
         check(b.get_attribute("aria-pressed")=="true",f"filter pressed {label}")
         report["filters"].append({"label":label,"visible":n})
-    for fragment,target in [("classroom","research.html#questions"),("build","projects.html#tools"),("selected","index.html#gp-work"),("projects","index.html#gp-work"),("open","index.html#gp-work"),("blog","talks.html#resources"),("teach","talks.html#records"),("activity","index.html#gp-talks"),("experience","about.html#career"),("about","index.html#gp-about"),("contact","card.html")]:
+    for fragment,target in [("top","index.html#gp-main"),("classroom","research.html#questions"),("build","projects.html#tools"),("selected","index.html#gp-work"),("projects","index.html#gp-work"),("open","index.html#gp-work"),("blog","talks.html#resources"),("teach","talks.html#records"),("activity","index.html#gp-talks"),("experience","about.html#career"),("about","index.html#gp-about"),("contact","card.html")]:
         page.goto(BASE+"index.html#"+fragment)
         try: page.wait_for_url(BASE+target,timeout=5000)
         except Exception: errors.append("legacy "+fragment+" -> "+page.url)
