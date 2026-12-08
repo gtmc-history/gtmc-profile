@@ -1,0 +1,33 @@
+name: GTMC v4 release verification
+on:
+  push:
+    branches: [release/gtmc-v4]
+    paths: ['**.html', '**.css', '**.js', robots.txt, sitemap.xml, .github/scripts/test_release.py, .github/workflows/gtmc-v4-release.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Verify preview
+        run: python .github/scripts/test_release.py
+      - name: Save screenshots and test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtmc-v4-release-review
+          path: .github/test-output/
+          retention-days: 7
