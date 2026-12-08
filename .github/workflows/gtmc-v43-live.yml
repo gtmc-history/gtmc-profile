@@ -1,0 +1,42 @@
+name: GTMC v4.3 live verification
+on:
+  push:
+    branches: [verify/gtmc-v43-live]
+    paths: [.github/workflows/gtmc-v43-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1cb5e6c2e9bd8da8c60e15d73b01516588742b80
+          persist-credentials: false
+      - name: Compare deployed HTTPS responses to approved production files
+        shell: python
+        run: |
+          import concurrent.futures, hashlib, json, time, urllib.request
+          from pathlib import Path
+          base = "https://gtmc.kr/"
+          paths = ["index.html","projects.html","research.html","talks.html","about.html","card.html","site.css","site.js","robots.txt","sitemap.xml","card/index.html","card/print.html","card/print-front.svg","card/print-back.svg","lee_myungchul.vcf","favicon.svg"]
+          def probe(path):
+              url=base+({"index.html":"","card/index.html":"card/"}.get(path,path))
+              expected=Path(path).read_bytes()
+              try:
+                  req=urllib.request.Request(url+"?v=1cb5e6c2",headers={"User-Agent":"GTMC release verification","Cache-Control":"no-cache"})
+                  with urllib.request.urlopen(req,timeout=12) as res:
+                      body=res.read()
+                      return {"path":path,"http":res.status,"url":res.url,"exact_match":body==expected,"sha256":hashlib.sha256(body).hexdigest()[:16]}
+              except Exception as exc:
+                  return {"path":path,"error":str(exc),"exact_match":False}
+          for attempt in range(1,5):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                  rows=list(pool.map(probe,paths))
+              print(json.dumps({"attempt":attempt,"results":rows},ensure_ascii=False),flush=True)
+              if all(r.get("http")==200 and r["exact_match"] for r in rows):
+                  print("LIVE VERIFIED: all 16 HTTPS responses match approved production bytes")
+                  break
+              if attempt<4: time.sleep(8)
+          else: raise SystemExit("Live verification did not fully match; inspect result")
