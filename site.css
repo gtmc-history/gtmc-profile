@@ -202,3 +202,6 @@ html{scroll-behavior:smooth}body{margin:0;background:#101113} .gp-root{font-fami
  .gp-root .v5-process>div{padding:5px}
  .gp-root .v5-process strong{font-size:10px}
 }
+
+/* Preserve contrast on the pale checker cover. */
+.gp-root .gp-project .v5-tool-main p{color:#263447}
