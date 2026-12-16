@@ -169,3 +169,36 @@ html{scroll-behavior:smooth}body{margin:0;background:#101113} .gp-root{font-fami
 .v5-cardpage .contactgrid a{min-height:52px}
 @media(max-width:760px){.gp-detail .archive-grid{gap:0}.gp-detail .tile{padding:18px 0}.v5-projects #games .archive-grid>.tile:first-child{display:flex;grid-column:auto}.v5-hub-graphic,.v5-detail-tool{min-height:140px;padding:16px}.v5-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.v5-flow>div{padding:10px}.v5-flow>div>strong{font-size:13px}.v5-flow>div>small{font-size:11px}.v5-video-feature{display:flex}.v5-video-banner{min-height:170px;width:100%}.v5-resource-art{padding:15px;min-height:140px;gap:10px}.v5-resource-art>div span{font-size:10px;padding:6px}.v5-feature-record{padding:16px!important;grid-template-columns:1fr!important}.gp-detail .v5-card-identity{margin-top:22px}.v5-aboutpage #career .record{padding-left:14px}}
 @media(max-width:360px){.v5-flow{grid-template-columns:1fr}.v5-resource-art>strong{font-size:27px}.v5-resource-art{gap:7px}.v5-resource-art>div span{padding:5px}}
+
+/* QA: constrain cover widths; allow small screens to size to content. */
+.gp-root .gp-art-link,.gp-root .v5-cover{width:100%;min-width:0;max-width:100%}
+.gp-root .v5-cover{flex-shrink:0}
+.gp-root .v5-cover .v5-cover-top,.gp-root .v5-cover .v5-cover-foot{flex-wrap:wrap}
+.gp-root .v5-cover .v5-cover-foot>span{text-align:right}
+.gp-root .v5-cover .v5-research-main,.gp-root .v5-cover .v5-photo-main,.gp-root .v5-cover .v5-tool-main,.gp-root .v5-cover .v5-workshop-main{flex-shrink:0}
+.gp-root .v5-research-main p{font-size:clamp(12px,1.4vw,17px);margin-top:6px}
+.gp-root .v5-photo-frame{margin:5px}
+@media(min-width:761px) and (max-width:1000px){
+ .gp-root .gp-grid{grid-template-columns:minmax(0,1fr)}
+ .gp-root .gp-feature{grid-template-columns:minmax(0,1fr);gap:18px}
+ .gp-root .gp-feature .gp-project-copy{padding:0 0 20px;border-bottom:1px solid var(--rule)}
+ .gp-root .v5-cover,.gp-root .gp-feature .v5-cover{aspect-ratio:2.1;min-height:250px}
+ .gp-root .v5-research-main>div:first-child>b{font-size:clamp(43px,7vw,70px)}
+}
+@media(max-width:760px){
+ .gp-root .gp-grid,.gp-root .gp-feature{grid-template-columns:minmax(0,1fr)}
+ .gp-root .v5-cover,.gp-root .gp-feature .v5-cover{aspect-ratio:auto;min-height:216px;height:auto;gap:12px}
+ .gp-root .v5-research-main>div:first-child>b{font-size:clamp(30px,9vw,52px)}
+ .gp-root .v5-cover .v5-cover-top,.gp-root .v5-cover .v5-cover-foot{font-size:9px;letter-spacing:.025em}
+ .gp-root .v5-cover .v5-process small{font-size:8px}
+ .gp-root .v5-tool-main>div:first-child>b,.gp-root .v5-workshop-main>strong{font-size:clamp(23px,7.1vw,45px)}
+ .gp-root .v5-photo-main>strong{font-size:clamp(29px,9vw,49px)}
+ .gp-root .v5-photo-frame{margin:4px}
+}
+@media(max-width:360px){
+ .gp-root .v5-cover,.gp-root .gp-feature .v5-cover{padding:12px;min-height:200px}
+ .gp-root .v5-cover .v5-cover-top,.gp-root .v5-cover .v5-cover-foot{font-size:8px}
+ .gp-root .v5-research-main>div:first-child>b{font-size:29px}
+ .gp-root .v5-process>div{padding:5px}
+ .gp-root .v5-process strong{font-size:10px}
+}
