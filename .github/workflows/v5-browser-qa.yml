@@ -1,0 +1,26 @@
+name: GTMC v5 browser QA
+on:
+  push:
+    branches: ['qa/gtmc-v5-browser']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/gtmc-server.log 2>&1 &
+          node qa/browser-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gtmc-browser-qa
+          path: qa-results/
+          retention-days: 7
